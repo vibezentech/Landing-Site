@@ -1,0 +1,359 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Special Gothic";
+  src: url("./assets/fonts/special-gothic.woff2") format("woff2");
+  font-weight: 400 700;
+  font-stretch: 75% 125%;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Special Gothic Expanded";
+  src: url("./assets/fonts/special-gothic-expanded-one.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Instrument Serif";
+  src: url("./assets/fonts/instrument-serif-italic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@theme {
+  --font-sans:
+    "Special Gothic", ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+    sans-serif;
+  --font-display:
+    "Special Gothic Expanded", "Special Gothic", ui-sans-serif, system-ui,
+    sans-serif;
+  --font-serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+  --color-cobalt: #1b48d3;
+  --color-cobalt-deep: #1338a4;
+  --color-ink: #0c1934;
+  --color-navy: #0b1d3f;
+  --color-midnight: #050b16;
+  --color-mint: #5de8d1;
+  --color-tint: #eef3ff;
+  --color-lavender: #e9e6ff;
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:root {
+  --gutter: clamp(1.25rem, 4vw, 3.5rem);
+  --nav-h: 5rem;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    font-size: clamp(100%, 50% + 0.556vw, 137.5%);
+    scroll-padding-top: calc(var(--nav-h) - 1px);
+  }
+
+  body {
+    background: #fff;
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  button,
+  select {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 3px solid var(--focus, var(--color-cobalt));
+    outline-offset: 4px;
+  }
+  [tabindex="-1"]:focus {
+    outline: none;
+  }
+  ::selection {
+    background: var(--color-mint);
+    color: var(--color-ink);
+  }
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+@utility wrap {
+  width: min(100% - 2 * var(--gutter), 78rem);
+  margin-inline: auto;
+}
+
+@utility type-hero {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 0.75rem + 5.3vw, 5.65rem);
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+}
+
+@utility type-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 1.1rem + 2.5vw, 3.3rem);
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  word-spacing: 0.06em;
+}
+
+@utility type-title-about {
+  font-family: var(--font-display);
+  font-size: clamp(1.3rem, 1.05rem + 2.05vw, 3.3rem);
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  word-spacing: 0.06em;
+}
+
+@utility type-lead {
+  font-size: clamp(1.125rem, 1.05rem + 0.35vw, 1.3rem);
+  line-height: 1.55;
+}
+
+/* Full-width footer wordmark, sized to the wrap container. */
+@utility type-wordmark {
+  font-family: var(--font-display);
+  font-size: calc(min(100vw - 2 * var(--gutter), 78rem) / 4.66);
+  font-size: calc(100cqw / 4.61);
+  line-height: 0.76;
+  letter-spacing: -0.035em;
+  white-space: nowrap;
+}
+
+@layer components {
+  .font-display {
+    word-spacing: 0.12em;
+  }
+
+  .wordmark-letter {
+    display: inline-block;
+    transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: var(--letter-delay, 0ms);
+  }
+
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .type-wordmark:hover .wordmark-letter:nth-child(odd) {
+      transform: translateY(-0.06em) rotate(-1.5deg);
+    }
+    .type-wordmark:hover .wordmark-letter:nth-child(even) {
+      transform: translateY(0.06em) rotate(1.5deg);
+    }
+  }
+
+  /* Testimonials heading: "Trusted by" / "businesses across Nepal." on two lines. */
+  .type-title-reviews {
+    font-family: var(--font-display);
+    font-size: min(
+      clamp(1.9rem, 1.1rem + 2.5vw, 3.3rem),
+      calc((100vw - 2 * var(--gutter)) / 14.6)
+    );
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+    word-spacing: 0.06em;
+  }
+
+  .hero-shade {
+    background: linear-gradient(
+      90deg,
+      rgba(5, 17, 40, 0.96) 0%,
+      rgba(7, 23, 52, 0.88) 36%,
+      rgba(8, 25, 52, 0.46) 68%,
+      rgba(8, 25, 52, 0.22) 100%
+    );
+  }
+
+  .text-link {
+    text-decoration: underline;
+    text-decoration-color: transparent;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 5px;
+    transition: text-decoration-color 0.2s ease;
+  }
+
+  .text-link:hover {
+    text-decoration-color: currentColor;
+  }
+
+  /* WhatsApp FAB: a short vibration once every 5s to draw the eye. */
+  .fab-buzz {
+    animation: fab-buzz 5s ease-in-out infinite;
+    transform-origin: center;
+  }
+
+  /* Scattered snow dots for the holiday promo card. */
+  .promo-snow {
+    background-image:
+      radial-gradient(
+        circle at 8% 18%,
+        rgba(255, 255, 255, 0.8) 0 1.4px,
+        transparent 2.1px
+      ),
+      radial-gradient(
+        circle at 22% 64%,
+        rgba(255, 255, 255, 0.45) 0 1px,
+        transparent 1.7px
+      ),
+      radial-gradient(
+        circle at 37% 12%,
+        rgba(255, 255, 255, 0.6) 0 1.2px,
+        transparent 1.9px
+      ),
+      radial-gradient(
+        circle at 51% 42%,
+        rgba(255, 255, 255, 0.4) 0 1px,
+        transparent 1.6px
+      ),
+      radial-gradient(
+        circle at 66% 8%,
+        rgba(255, 255, 255, 0.7) 0 1.5px,
+        transparent 2.2px
+      ),
+      radial-gradient(
+        circle at 74% 58%,
+        rgba(255, 255, 255, 0.45) 0 1px,
+        transparent 1.7px
+      ),
+      radial-gradient(
+        circle at 88% 26%,
+        rgba(255, 255, 255, 0.65) 0 1.3px,
+        transparent 2px
+      ),
+      radial-gradient(
+        circle at 94% 76%,
+        rgba(255, 255, 255, 0.4) 0 1px,
+        transparent 1.6px
+      ),
+      radial-gradient(
+        circle at 14% 88%,
+        rgba(255, 255, 255, 0.35) 0 1px,
+        transparent 1.6px
+      ),
+      radial-gradient(
+        circle at 60% 82%,
+        rgba(255, 255, 255, 0.3) 0 1px,
+        transparent 1.6px
+      );
+  }
+
+  /* Falling snow inside the holiday promo. */
+  .promo-flake {
+    position: absolute;
+    top: -1.5rem;
+    border-radius: 9999px;
+    background: #fff;
+    animation-name: promo-snowfall;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+  }
+
+  .field-control {
+    width: 100%;
+    border: 1px solid rgba(255, 255, 255, 0.32);
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.06);
+    padding: 0.85rem 1rem;
+    color: #fff;
+    transition:
+      border-color 0.2s ease,
+      background-color 0.2s ease;
+  }
+
+  .field-control::placeholder {
+    color: #aeece4;
+  }
+  .field-control:hover,
+  .field-control:focus {
+    border-color: var(--color-mint);
+    background: rgba(255, 255, 255, 0.1);
+  }
+}
+
+@keyframes fab-buzz {
+  0% {
+    transform: translateX(0) rotate(0deg);
+  }
+  1.5% {
+    transform: translateX(-1.5px) rotate(-7deg);
+  }
+  3% {
+    transform: translateX(1.5px) rotate(7deg);
+  }
+  4.5% {
+    transform: translateX(-1.5px) rotate(-6deg);
+  }
+  6% {
+    transform: translateX(1.5px) rotate(6deg);
+  }
+  7.5% {
+    transform: translateX(-1px) rotate(-4deg);
+  }
+  9% {
+    transform: translateX(1px) rotate(4deg);
+  }
+  10.5% {
+    transform: translateX(-0.5px) rotate(-2deg);
+  }
+  12%,
+  100% {
+    transform: translateX(0) rotate(0deg);
+  }
+}
+
+@keyframes promo-snowfall {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(12px, 340px, 0);
+  }
+  100% {
+    transform: translate3d(-4px, 700px, 0);
+  }
+}
+
+@media (max-width: 767px) {
+  .hero-shade {
+    background:
+      linear-gradient(
+        90deg,
+        rgba(5, 17, 40, 0.94) 0%,
+        rgba(5, 17, 40, 0.79) 58%,
+        rgba(5, 17, 40, 0.55) 100%
+      ),
+      linear-gradient(0deg, rgba(5, 17, 40, 0.48), transparent 50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
+}
