@@ -57,7 +57,7 @@ export function Testimonials() {
               aria-hidden="true"
               className="pointer-events-none absolute inset-0 bg-gradient-to-b from-white/15 via-ink/5 to-ink/55"
             />
-            <div className="absolute top-1/2 left-1/2 size-[250px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[linear-gradient(135deg,#d9fdf7_0%,#5de8d1_45%,#0b5f53_100%)] p-[5px]">
+            <div className="absolute top-1/2 left-1/2 size-[250px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#edf2fe] p-[5px] shadow-[0_10px_28px_-12px_rgba(5,11,22,0.45)]">
               <div className="relative h-full w-full overflow-hidden rounded-full">
                 <img
                   src={item.avatar}
