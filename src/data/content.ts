@@ -9,6 +9,8 @@ export const site = {
   instagram: "https://www.instagram.com/vibezentechnology/",
   tiktok: "https://www.tiktok.com/@vibezentechnology",
   location: "Kalanki, Ward No. 14, Kathmandu, Nepal",
+  locationHref:
+    "https://www.google.com/maps/search/?api=1&query=Kalanki%2C%20Kathmandu%2C%20Nepal",
 };
 
 export const navLinks = [
@@ -87,16 +89,6 @@ export const steps = [
 /* Illustrative copy only. Replace these with approved, genuine client reviews. */
 export const testimonials = [
   {
-    name: "Sushma Shrestha",
-    role: "Retail business owner, Kathmandu",
-    service: "Website development",
-    quote:
-      "Our website gives customers a simple way to discover our business and get in touch. It finally feels like our brand online.",
-    image: "/images/nepal-handicrafts.jpg",
-    alt: "A colorful handicraft storefront in Kathmandu, Nepal",
-    focus: "50% 50%",
-  },
-  {
     name: "Bikash Gurung",
     role: "Travel business owner, Pokhara",
     service: "Web and mobile solutions",
@@ -105,6 +97,7 @@ export const testimonials = [
     image: "/images/pokhara.jpg",
     alt: "Boats on Phewa Lake with the mountains near Pokhara",
     focus: "50% 50%",
+    avatar: "/images/reviewer-bikash.jpg",
   },
   {
     name: "Anisha Karki",
@@ -115,6 +108,18 @@ export const testimonials = [
     image: "/images/kathmandu-market.jpg",
     alt: "A lively street market in Kathmandu, Nepal",
     focus: "50% 50%",
+    avatar: "/images/reviewer-anisha.webp",
+  },
+  {
+    name: "Sushma Shrestha",
+    role: "Retail business owner, Kathmandu",
+    service: "Website development",
+    quote:
+      "Our website gives customers a simple way to discover our business and get in touch. It finally feels like our brand online.",
+    image: "/images/nepal-handicrafts.jpg",
+    alt: "A colorful handicraft storefront in Kathmandu, Nepal",
+    focus: "50% 50%",
+    avatar: "/images/reviewer-sushma.webp",
   },
 ];
 

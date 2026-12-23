@@ -146,7 +146,11 @@ export function Contact() {
             </div>
           </div>
         </div>
-        <form noValidate onSubmit={submit} className="grid content-start gap-5">
+        <form
+          noValidate
+          onSubmit={submit}
+          className="grid content-start gap-5 lg:pt-10"
+        >
           <div className="grid gap-5 sm:grid-cols-2">
             <div>
               <label

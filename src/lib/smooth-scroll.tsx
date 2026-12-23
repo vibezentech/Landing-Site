@@ -59,15 +59,24 @@ export function SmoothScroll({ children }: { children: ReactNode }) {
       receiver.focus({ preventScroll: true });
     };
 
-    // The space for the fixed header comes from scroll-padding-top in CSS.
+    // Align the section's top with the top of the viewport; the fixed header
+    // floats over the section's own top padding.
+    const clearance =
+      parseFloat(
+        getComputedStyle(document.documentElement).scrollPaddingTop,
+      ) || navHeight();
+    const offset = clearance;
+
     if (lenisRef.current) {
       lenisRef.current.scrollTo(target, {
         duration: 1.5,
         easing: easeInOut,
+        offset,
         onComplete: moveFocus,
       });
     } else {
-      target.scrollIntoView();
+      const targetTop = target.getBoundingClientRect().top + window.scrollY;
+      window.scrollTo({ top: targetTop });
       moveFocus();
     }
   }, []);

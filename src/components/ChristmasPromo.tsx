@@ -1,5 +1,5 @@
 import { motion, useReducedMotion } from "motion/react-sync";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
 import { site } from "@/data/content";
 import { cn } from "@/utils/cn";
 import { CheckIcon, CloseIcon, GiftIcon, WhatsAppIcon } from "./Icons";
@@ -23,6 +23,20 @@ const offers = [
 ] as const;
 
 type OfferId = (typeof offers)[number]["id"];
+
+/** Little pieces that burst out of the gift button every few seconds. */
+const confetti = [
+  { dx: -38, dy: -44, rot: -150, color: "#ffd27a", size: 6, round: false, delay: 0 },
+  { dx: -22, dy: -60, rot: 130, color: "#5de8d1", size: 5, round: true, delay: 0.04 },
+  { dx: -8, dy: -52, rot: -90, color: "#f7f4ec", size: 5, round: false, delay: 0.08 },
+  { dx: 8, dy: -64, rot: 170, color: "#ffb3b3", size: 6, round: false, delay: 0.02 },
+  { dx: 22, dy: -50, rot: -120, color: "#ffd27a", size: 5, round: true, delay: 0.06 },
+  { dx: 38, dy: -40, rot: 140, color: "#5de8d1", size: 6, round: false, delay: 0.1 },
+  { dx: -30, dy: -26, rot: 100, color: "#f7f4ec", size: 4, round: true, delay: 0.12 },
+  { dx: 30, dy: -24, rot: -170, color: "#ffb3b3", size: 4, round: true, delay: 0.09 },
+  { dx: -14, dy: -34, rot: 60, color: "#ffd27a", size: 4, round: false, delay: 0.14 },
+  { dx: 16, dy: -36, rot: -60, color: "#f7f4ec", size: 4, round: false, delay: 0.11 },
+];
 
 const flakes = [
   { left: "4%", size: 5, duration: 11, delay: -4, opacity: 0.7 },
@@ -335,7 +349,32 @@ export function ChristmasPromo() {
         aria-haspopup="dialog"
         className="fixed right-4 bottom-[5.25rem] z-40 grid size-14 place-items-center transition-transform duration-200 hover:scale-110 active:scale-95 sm:right-6 sm:bottom-[5.75rem]"
       >
-        <GiftIcon className="size-14" />
+        <span className="relative grid place-items-center">
+          <GiftIcon className="size-14" />
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute top-1/2 left-1/2"
+          >
+            {confetti.map((piece, index) => (
+              <span
+                key={index}
+                className="promo-confetti"
+                style={
+                  {
+                    "--dx": `${piece.dx}px`,
+                    "--dy": `${piece.dy}px`,
+                    "--rot": `${piece.rot}deg`,
+                    backgroundColor: piece.color,
+                    width: piece.size,
+                    height: piece.round ? piece.size : piece.size * 0.55,
+                    borderRadius: piece.round ? "9999px" : "1px",
+                    animationDelay: `${piece.delay}s`,
+                  } as CSSProperties
+                }
+              />
+            ))}
+          </span>
+        </span>
       </button>
 
       {open && (

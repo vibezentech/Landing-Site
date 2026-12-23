@@ -36,7 +36,7 @@ export function Footer() {
               ))}
               <li>
                 <a href="#questions" className="text-link">
-                  Questions
+                  FAQ
                 </a>
               </li>
             </ul>
@@ -89,10 +89,16 @@ export function Footer() {
               TikTok <ArrowUpRight className="size-4" />
               <span className="sr-only"> (opens in a new tab)</span>
             </a>
-            <span className="inline-flex items-start gap-2 text-white/75">
+            <a
+              href={site.locationHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-link inline-flex w-fit items-start gap-2"
+            >
               <MapPinIcon className="mt-[0.2em] size-[1.1em] shrink-0" />
               {site.location}
-            </span>
+              <span className="sr-only"> (opens Google Maps in a new tab)</span>
+            </a>
           </address>
         </div>
         <div className="[container-type:inline-size]">
