@@ -27,11 +27,12 @@ export function Hero() {
           className="max-w-[46rem]"
         >
           <h1 className="type-hero">
-            Vibezen
+            Let&apos;s{" "}
+            <span className="font-brush">vibe</span>
             <br />
-            Technology
+            Together
           </h1>
-          <p className="type-lead mt-7 max-w-[35rem] text-pretty text-white/85">
+          <p className="type-lead mt-7 max-w-[35rem] text-pretty text-white">
             From first sketch to live launch. We partner with businesses across
             Nepal to build and deploy websites, apps, and software solutions
             people actually need.

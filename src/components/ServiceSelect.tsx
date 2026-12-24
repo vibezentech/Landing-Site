@@ -131,7 +131,7 @@ export function ServiceSelect({ id, value, onChange }: Props) {
           role="listbox"
           aria-label="Service"
           tabIndex={-1}
-          className="absolute inset-x-0 top-full z-20 mt-2 max-h-[17rem] overflow-auto overscroll-contain rounded-2xl border border-ink/10 bg-white p-1.5 text-ink shadow-[0_24px_60px_-24px_rgba(12,25,52,0.55)]"
+          className="absolute inset-x-0 top-full z-20 mt-2 max-h-[20rem] overflow-auto overscroll-contain rounded-2xl border border-ink/10 bg-white p-1.5 text-ink shadow-[0_24px_60px_-24px_rgba(12,25,52,0.55)]"
         >
           {options.map((option, index) => {
             const selected = option === value;

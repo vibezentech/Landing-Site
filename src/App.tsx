@@ -1,6 +1,7 @@
 import { About } from "@/components/About";
 import { Approach } from "@/components/Approach";
 import { ChristmasPromo } from "@/components/ChristmasPromo";
+import { CursorTrail } from "@/components/CursorTrail";
 import { Contact } from "@/components/Contact";
 import { Footer } from "@/components/Footer";
 import { Hero } from "@/components/hero/Hero";
@@ -33,6 +34,7 @@ export default function App() {
       <Footer />
       <WhatsAppFab />
       <ChristmasPromo />
+      <CursorTrail />
     </SmoothScroll>
   );
 }
