@@ -21,3 +21,9 @@ Thumbs.db
 .vite/
 .opencode/
 .impeccable/
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
